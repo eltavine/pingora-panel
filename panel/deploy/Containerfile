@@ -18,7 +18,7 @@ RUN pnpm codegen && pnpm build-only \
 
 FROM gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc574abe719b6e5c547384defa2f7b1f24af9605d3f618cf852495d8be2 AS runtime-cc
 
-FROM docker.io/library/rust:1.100.0-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS build
+FROM docker.io/library/rust:1.100.1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85 AS build
 # pingora-core compresses with zlib-ng, which builds with CMake.
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends cmake \
