@@ -1,6 +1,6 @@
 # Local changes to the vendored Pingora
 
-The root workspace vendors Pingora 0.9.0, upstream commit `3f87e92c`. The
+The root workspace vendors Pingora 0.9.0, upstream commit `34bda86c`. The
 product specification (§3.2) allows changing the upstream crates only to
 fix security or correctness problems, and only with a record here: the
 upstream issue or pull request, the affected versions and the tests that
@@ -8,7 +8,7 @@ hold the change. A change goes once an upstream release carries an
 equivalent fix. Every current difference shows with
 
 ```sh
-git diff 3f87e92c HEAD -- Cargo.toml 'pingora*' tinyufo
+git diff 34bda86c HEAD -- Cargo.toml 'pingora*' tinyufo
 ```
 
 The weekly canary applies that difference to Pingora's main and checks
@@ -153,29 +153,6 @@ upstream has taken it, fails the canary.
 - **Goes when:** an upstream release keeps the server's certificates where
   the gateway can read them.
 
-### Upgraded HTTP/1 tunnels past the request's own body end
-
-- **Change:** `proxy_handle_upstream` in `pingora-proxy/src/proxy_h1.rs`
-  ends an upgraded tunnel on the end of the upgraded body or a closed
-  pipe, not on the end of the upgrade request's own body (`1b92f9ba`).
-- **Why:** the end of an upgrade request's empty body reaches the
-  upstream half as a plain `Body` task. When the upstream's 101 is read
-  first, as a fast upstream or a busy runtime makes likely, that task was
-  taken for the end of the tunnel: the client got the 101 and then the end
-  of the connection, and nothing it sent after the handshake reached the
-  upstream.
-- **Upstream:** [#946](https://github.com/cloudflare/pingora/issues/946);
-  [#947](https://github.com/cloudflare/pingora/pull/947) and
-  [#1016](https://github.com/cloudflare/pingora/pull/1016) propose fixes.
-  All are open.
-- **Affected versions:** 0.8.0, which switches the body mode on a 101,
-  through 0.9.0.
-- **Tests:** `upgraded_tunnels_outlive_a_request_body_end_read_after_the_101`
-  in `pingora-proxy`, and `websocket_upgrades_go_through_beyond_body_limits`
-  in `gateway-pingora`.
-- **Goes when:** an upstream release keeps the tunnel open whichever of
-  the two comes first.
-
 ### Dial9 S3 uploads without the legacy TLS client
 
 - **Change:** `pingora-runtime` uses Dial9 0.5.5's recorder and Tokio attach
@@ -205,9 +182,8 @@ the next upstream merge that makes them unnecessary.
 | Where | Change | Why |
 |---|---|---|
 | `pingora-load-balancing/src/health_check.rs` tests | TCP and HTTP checks probe a local listener instead of `1.1.1.1` | The tests pass without internet access |
-| `pingora-proxy/tests` | The client binds `127.0.0.1` instead of `127.0.0.2`; a cache range test compares origin request identifiers the origin's `nginx.conf` counts, instead of timestamps | macOS has no `127.0.0.2` alias; two requests can share a timestamp |
+| `pingora-proxy/tests` | The client binds `127.0.0.1` instead of `127.0.0.2` | macOS has no `127.0.0.2` alias |
 | `pingora-ketama/test-data/trace.sh` | Unused loop variable and missing final newline | ShellCheck |
-| Rustdoc in `pingora-cache`, `pingora-core`, `pingora-foundations`, `pingora-pool` and `pingora-proxy` | Links to private or feature-gated items written as code | Documentation builds with warnings denied |
 | `pingora-cache/src/key.rs` | A block comment written as line comments | Rustfmt nightlies format it alike |
 
 `connectors::l4::tests::test_conn_timeout` expects packets to TEST-NET-1
@@ -215,6 +191,11 @@ the next upstream merge that makes them unnecessary.
 for that range sees the connection succeed instead.
 
 ## Removed
+
+- Upstream commits `8f6abe2f` and `69b58ed4` keep upgraded HTTP/1 tunnels
+  open when an upgrade request ends after the 101. Their regression tests
+  cover both message orders and requests with bodies. The gateway retains
+  `websocket_upgrades_go_through_beyond_body_limits`.
 
 - The vendored SigV4a signer has been retired. Published `aws-sigv4` 1.6.5
   requires `crypto-bigint` 0.7.10 or later for SigV4a and includes the MRAP

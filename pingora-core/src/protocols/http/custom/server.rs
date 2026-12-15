@@ -20,7 +20,11 @@ use http::HeaderMap;
 use pingora_error::Result;
 use pingora_http::{RequestHeader, ResponseHeader};
 
-use crate::protocols::{http::HttpTask, l4::socket::SocketAddr, Digest};
+use crate::protocols::{
+    http::{DownstreamGone, HttpTask},
+    l4::socket::SocketAddr,
+    Digest,
+};
 
 use super::CustomMessageWrite;
 
@@ -156,6 +160,31 @@ pub trait Session: Send + Sync + Unpin + 'static {
         &mut self,
         no_body_expected: bool,
     ) -> impl Future<Output = Result<Option<Bytes>>> + Send;
+
+    /// Waits until the client is gone. It never returns for a client that stays, and it must
+    /// not read request data before [`Session::is_body_done`]. The proxy drops the future when
+    /// it stops waiting, so dropping it must be safe. Polling it one time is the check of
+    /// [`crate::protocols::http::server::Session::downstream_gone`], so the first poll must not
+    /// block. That check polls it outside Tokio's cooperative budget, so resources that count
+    /// against the budget still answer.
+    ///
+    /// The default awaits [`Session::read_body_or_idle`], but only after
+    /// [`Session::is_body_done`]. Before that time, it never returns. An error from the idle read
+    /// counts as [`DownstreamGone::Reset`], except that `ConnectionClosed` counts as
+    /// [`DownstreamGone::Closed`] and `ConnectError` as [`DownstreamGone::UnexpectedData`].
+    /// Override this function if the session can find a close or a reset without the idle read.
+    fn wait_downstream_gone(&mut self) -> impl Future<Output = DownstreamGone> + Send {
+        async move {
+            if !self.is_body_done() {
+                return std::future::pending().await;
+            }
+            match self.read_body_or_idle(true).await {
+                Err(error) => DownstreamGone::from_idle_error(&error),
+                // The idle read returns only errors.
+                Ok(_) => std::future::pending().await,
+            }
+        }
+    }
 
     fn body_bytes_sent(&self) -> usize;
 
