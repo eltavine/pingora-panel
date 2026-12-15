@@ -14,8 +14,9 @@ use pingora_core::{
     protocols::{
         raw_connect::ProxyDigest,
         tls::{SslDigest, TlsRef},
-        GetProxyDigest, GetSocketDigest, GetTimingDigest, Peek, Shutdown, SocketDigest, Ssl,
-        Stream, TimingDigest, UniqueID, UniqueIDType, ALPN,
+        GetProxyDigest, GetSocketDigest, GetTimingDigest, GetTransportState, Peek, Shutdown,
+        SocketDigest, Ssl, Stream, TimingDigest, TransportState, TransportWait, UniqueID,
+        UniqueIDType, ALPN,
     },
     server::ShutdownWatch,
 };
@@ -450,6 +451,19 @@ impl Ssl for Watched {
     }
 }
 
+impl GetTransportState for Watched {
+    fn get_transport_state(&self) -> Option<TransportState> {
+        self.inner.get_transport_state()
+    }
+
+    fn wait_transport_state(
+        &self,
+        wait: TransportWait,
+    ) -> Pin<Box<dyn Future<Output = Option<TransportState>> + Send + '_>> {
+        self.inner.wait_transport_state(wait)
+    }
+}
+
 impl GetTimingDigest for Watched {
     fn get_timing_digest(&self) -> Vec<Option<TimingDigest>> {
         self.inner.get_timing_digest()
@@ -504,5 +518,38 @@ impl Peek for Watched {
         }
         buf.copy_from_slice(&self.peeked[..buf.len()]);
         Ok(true)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pingora_core::protocols::l4::stream::Stream as TcpStream;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    #[tokio::test]
+    async fn watching_transport_readiness_preserves_request_bytes() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let mut client = tokio::net::TcpStream::connect(listener.local_addr().unwrap())
+            .await
+            .unwrap();
+        let (stream, _) = listener.accept().await.unwrap();
+        let mut watched = Watched::new(
+            Box::new(TcpStream::from(stream)),
+            DEFAULT_HEAD_TIMEOUT,
+            Arc::default(),
+        );
+        assert_eq!(watched.get_transport_state(), Some(TransportState::Open));
+        client.write_all(b"GET ").await.unwrap();
+        let ready = tokio::time::timeout(
+            Duration::from_secs(2),
+            watched.wait_transport_state(TransportWait::Readable),
+        )
+        .await
+        .unwrap();
+        assert_eq!(ready, Some(TransportState::Open));
+        let mut request = [0; 4];
+        watched.read_exact(&mut request).await.unwrap();
+        assert_eq!(&request, b"GET ");
     }
 }
