@@ -73,7 +73,7 @@ const SUMMARY: &[Column] = &[
         )
     }),
     ("Uptime", |host| match host["uptime_seconds"].as_u64() {
-        Some(seconds) => humantime::format_duration(Duration::from_secs(seconds)).to_string(),
+        Some(seconds) => awhile::format_duration(Duration::from_secs(seconds)).to_string(),
         None => "-".into(),
     }),
     ("CPU", |host| {

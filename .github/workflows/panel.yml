@@ -7,7 +7,6 @@ on:
       - ".cargo/config.toml"
       - ".rustfmt.toml"
       - "panel/**"
-      - "vendor/sqlx-sqlite/**"
       # The web console has its own workflow.
       - "!panel/web/**"
       # Embedded by panel-api-server.
@@ -64,7 +63,6 @@ on:
       - ".cargo/config.toml"
       - ".rustfmt.toml"
       - "panel/**"
-      - "vendor/sqlx-sqlite/**"
       # The web console has its own workflow.
       - "!panel/web/**"
       # Embedded by panel-api-server.

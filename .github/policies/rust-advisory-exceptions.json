@@ -17,9 +17,9 @@
         "Cargo.toml",
         "panel/Cargo.toml"
       ],
-      "expires_on": "2026-12-18",
+      "expires_on": "2027-01-15",
       "owner": "pingora-panel-security",
-      "reason": "RustSec marks all Chrono releases unmaintained. Replacing it requires checking HTTP date handling in Pingora and the Panel's stored timestamps, API serialization, and recurrence schedules.",
+      "reason": "Issue #170 tracks Chrono, including 0.4.46. Removing it changes public DateTime<Utc> signatures and requires compatible HTTP dates, SQLx timestamps and serialized schedules. The maintenance advisory has no patched release.",
       "scope": "This informational advisory applies to pingora-core and slog-term in the root workspace and to the Panel's direct Chrono use and transitive use through SQLx, pbjson-types, and rrule."
     }
   ]

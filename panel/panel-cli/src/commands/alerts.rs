@@ -62,7 +62,7 @@ pub(crate) struct RuleSettings {
     below: Option<f64>,
     /// How long the condition holds before the rule fires, such as `5m`; at
     /// once by default.
-    #[arg(long, value_parser = humantime::parse_duration)]
+    #[arg(long, value_parser = awhile::parse_duration)]
     pending: Option<Duration>,
     /// What people call the rule; its ID by default.
     #[arg(long)]

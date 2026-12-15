@@ -17,7 +17,7 @@ pub(crate) struct Scope {
     #[arg(long, requires = "site")]
     route: Option<String>,
     /// How far back to look, such as `15m`, `1h` or `7d`.
-    #[arg(long, default_value = "1h", value_parser = humantime::parse_duration)]
+    #[arg(long, default_value = "1h", value_parser = awhile::parse_duration)]
     window: Duration,
 }
 
@@ -47,7 +47,7 @@ pub(crate) enum TrafficCommand {
         #[command(flatten)]
         scope: Scope,
         /// The time between points, such as `1m`.
-        #[arg(long, value_parser = humantime::parse_duration)]
+        #[arg(long, value_parser = awhile::parse_duration)]
         step: Option<Duration>,
     },
 }
@@ -84,7 +84,7 @@ fn node(address: &Value, port: &Value) -> String {
 
 const SUMMARY: &[Column] = &[
     ("Window", |summary| {
-        humantime::format_duration(Duration::from_secs(
+        awhile::format_duration(Duration::from_secs(
             summary["window_seconds"].as_u64().unwrap_or_default(),
         ))
         .to_string()

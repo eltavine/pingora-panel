@@ -55,7 +55,7 @@
             "0.12.1"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "sqlx 0.9.0 straddles two RustCrypto generations: sqlx-core hashes migrations with sha2 0.10 while sqlx-postgres authenticates with sha2 0.11/hmac 0.13. 0.10.4 via digest 0.10; 0.12.1 via digest 0.11.",
+          "reason": "WebSocket handshakes use sha1 0.10 through axum. Panel uses sha2 0.11 and hmac 0.13. 0.10.4 via digest 0.10; 0.12.1 via digest 0.11.",
           "expires_on": "2027-03-01"
         },
         {
@@ -65,7 +65,7 @@
             "0.3.1"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "sqlx 0.9.0 straddles two RustCrypto generations: sqlx-core hashes migrations with sha2 0.10 while sqlx-postgres authenticates with sha2 0.11/hmac 0.13. 0.2.17 via sha2 0.10; 0.3.1 via sha2 0.11.",
+          "reason": "WebSocket handshakes use sha1 0.10 through axum. Panel uses sha2 0.11 and hmac 0.13. 0.2.17 via sha1 0.10; 0.3.1 via sha2 0.11.",
           "expires_on": "2027-03-01"
         },
         {
@@ -75,7 +75,7 @@
             "0.2.2"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "sqlx 0.9.0 straddles two RustCrypto generations: sqlx-core hashes migrations with sha2 0.10 while sqlx-postgres authenticates with sha2 0.11/hmac 0.13. 0.1.6 via digest 0.10; 0.2.2 via digest 0.11.",
+          "reason": "WebSocket handshakes use sha1 0.10 through axum. Panel uses sha2 0.11 and hmac 0.13. 0.1.6 via digest 0.10; 0.2.2 via digest 0.11.",
           "expires_on": "2027-03-01"
         },
         {
@@ -85,17 +85,17 @@
             "0.11.3"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "sqlx 0.9.0 straddles two RustCrypto generations: sqlx-core hashes migrations with sha2 0.10 while sqlx-postgres authenticates with sha2 0.11/hmac 0.13. 0.10.7 via sha2 0.10 in sqlx-core; 0.11.3 via sha2 0.11 and hmac 0.13.",
+          "reason": "WebSocket handshakes use sha1 0.10 through axum. Panel uses sha2 0.11 and hmac 0.13. 0.10.7 via sha1 0.10 in axum; 0.11.3 via sha2 0.11 and hmac 0.13.",
           "expires_on": "2027-03-01"
         },
         {
           "crate": "fancy-regex",
           "versions": [
             "0.18.0",
-            "0.19.2"
+            "0.20.2"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "zxcvbn 3.1.1, its latest release, is on fancy-regex 0.18 while jsonschema 0.59, which validates plugin settings, is on 0.19. 0.18.0 via zxcvbn; 0.19.2 via jsonschema.",
+          "reason": "zxcvbn 3.1.1 requires fancy-regex 0.18.0. The plugin settings validator uses jsonschema 0.61.2 with fancy-regex 0.20.2.",
           "expires_on": "2027-03-01"
         },
         {
@@ -225,23 +225,13 @@
           "expires_on": "2027-03-01"
         },
         {
-          "crate": "sha2",
-          "versions": [
-            "0.10.9",
-            "0.11.1"
-          ],
-          "owner": "pingora-panel-platform",
-          "reason": "sqlx 0.9.0 straddles two RustCrypto generations: sqlx-core hashes migrations with sha2 0.10 while sqlx-postgres authenticates with sha2 0.11/hmac 0.13. 0.10.9 via sqlx-core; 0.11.1 via sqlx-postgres and panel-domain.",
-          "expires_on": "2027-03-01"
-        },
-        {
           "crate": "strum",
           "versions": [
             "0.26.3",
             "0.28.0"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "The vendored Pingora 0.9 tree is on strum 0.26 while jsonschema 0.58, which validates plugin settings, is on 0.28. 0.26.3 via pingora-cache and pingora-core; 0.28.0 via jsonschema.",
+          "reason": "The vendored Pingora 0.9 tree is on strum 0.26 while jsonschema 0.61.2, which validates plugin settings, is on 0.28. 0.26.3 via pingora-cache and pingora-core; 0.28.0 via jsonschema.",
           "expires_on": "2027-03-01"
         },
         {
@@ -251,7 +241,7 @@
             "0.28.0"
           ],
           "owner": "pingora-panel-platform",
-          "reason": "Follows strum: 0.26.4 via the vendored Pingora 0.9 tree; 0.28.0 via jsonschema 0.58.",
+          "reason": "Follows strum: 0.26.4 via the vendored Pingora 0.9 tree; 0.28.0 via jsonschema 0.61.2.",
           "expires_on": "2027-03-01"
         },
         {
@@ -337,20 +327,12 @@
       ],
       "unmaintained": [
         {
-          "advisory_id": "RUSTSEC-2026-0542",
-          "crate": "humantime",
-          "versions": ["2.4.0"],
-          "owner": "pingora-panel-security",
-          "reason": "Only ppanel uses humantime. Its replacement must preserve the existing duration syntax and output for CLI flags and scripts.",
-          "expires_on": "2026-12-18"
-        },
-        {
           "advisory_id": "RUSTSEC-2026-0555",
           "crate": "chrono-tz",
           "versions": ["0.10.4"],
           "owner": "pingora-panel-security",
-          "reason": "panel-schedule inherits chrono-tz through rrule 0.14.0. Replacing it requires retaining IANA time zone and daylight-saving behavior for existing recurrence schedules.",
-          "expires_on": "2026-12-18"
+          "reason": "Issue #171 tracks the required chrono-tz dependency of rrule 0.14.0. Both rrule2 and recurrence 0.15.0 still require it. Stored RFC 5545 windows must retain their local start across both daylight-saving transitions.",
+          "expires_on": "2027-01-15"
         }
       ]
     }

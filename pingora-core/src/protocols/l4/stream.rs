@@ -31,7 +31,6 @@ use std::pin::{pin, Pin};
 use std::sync::Arc;
 use std::task::{ready, Context, Poll};
 use std::time::{Duration, Instant, SystemTime};
-#[cfg(target_os = "linux")]
 use tokio::io::Interest;
 use tokio::io::{self, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufWriter, ReadBuf};
 use tokio::net::TcpStream;
@@ -43,10 +42,11 @@ use crate::protocols::l4::ext::{set_tcp_keepalive, TcpKeepalive};
 use crate::protocols::l4::virt;
 use crate::protocols::raw_connect::ProxyDigest;
 use crate::protocols::{
-    GetProxyDigest, GetSocketDigest, GetTimingDigest, Peek, Shutdown, SocketDigest, Ssl,
-    TimingDigest, UniqueID, UniqueIDType,
+    GetProxyDigest, GetSocketDigest, GetTimingDigest, GetTransportState, Peek, Shutdown,
+    SocketDigest, Ssl, TimingDigest, TransportState, TransportWait, UniqueID, UniqueIDType,
 };
 use crate::upstreams::peer::Tracer;
+use futures::future::BoxFuture;
 
 #[derive(Debug)]
 enum RawStream {
@@ -832,6 +832,56 @@ impl Peek for Stream {
         // rewind regardless of what is read
         self.rewind(buf);
         Ok(true)
+    }
+}
+
+/// The readiness that `wait` waits for on a socket.
+fn transport_interest(wait: TransportWait) -> Interest {
+    match wait {
+        TransportWait::Readable => Interest::READABLE | Interest::ERROR,
+        TransportWait::Error => Interest::ERROR,
+    }
+}
+
+/// Maps a socket's readiness to the state of the peer side. An error comes first, since a reset
+/// also shows as a close.
+fn transport_state(ready: io::Result<tokio::io::Ready>) -> Option<TransportState> {
+    match ready {
+        Ok(r) if r.is_error() => Some(TransportState::Reset),
+        Ok(r) if r.is_read_closed() => Some(TransportState::Closed),
+        Ok(_) => Some(TransportState::Open),
+        // The I/O driver is gone.
+        Err(_) => None,
+    }
+}
+
+impl GetTransportState for Stream {
+    /// Polls the readiness of the socket one time, outside Tokio's cooperative budget, so a task
+    /// that has spent its budget still gets an answer. It does not take the wakeup of a reader
+    /// that waits.
+    fn get_transport_state(&self) -> Option<TransportState> {
+        let interest = transport_interest(TransportWait::Readable);
+        let ready = match &self.stream().get_ref().stream {
+            RawStream::Tcp(s) => tokio::task::unconstrained(s.ready(interest)).now_or_never(),
+            #[cfg(unix)]
+            RawStream::Unix(s) => tokio::task::unconstrained(s.ready(interest)).now_or_never(),
+            RawStream::Virtual(s) => return s.get_transport_state(),
+        };
+        match ready {
+            None => Some(TransportState::Open),
+            Some(ready) => transport_state(ready),
+        }
+    }
+
+    /// Waits for the readiness of the socket that [`Self::get_transport_state`] polls.
+    fn wait_transport_state(&self, wait: TransportWait) -> BoxFuture<'_, Option<TransportState>> {
+        let interest = transport_interest(wait);
+        match &self.stream().get_ref().stream {
+            RawStream::Tcp(s) => Box::pin(async move { transport_state(s.ready(interest).await) }),
+            #[cfg(unix)]
+            RawStream::Unix(s) => Box::pin(async move { transport_state(s.ready(interest).await) }),
+            RawStream::Virtual(s) => s.wait_transport_state(wait),
+        }
     }
 }
 

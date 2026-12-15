@@ -91,6 +91,7 @@ aes = "=0.9.3"
 aes-gcm = { version = "=0.11.1", default-features = false }
 arc-swap = "=1.9.3"
 argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "getrandom", "password-hash"] }
+awhile = "=0.9.0"
 axum = "=0.8.9"
 async-nats = { version = "=0.50.0", default-features = false, features = ["jetstream", "kv", "nuid", "ring", "server_2_10", "server_2_11", "server_2_12", "server_2_14"] }
 async-trait = "=0.1.92"
@@ -105,8 +106,8 @@ cfb-mode = "=0.9.1"
 cfb8 = "=0.9.1"
 clap = { version = "=4.6.7", features = ["derive", "env"] }
 clap_complete = "=4.6.11"
-chrono = { version = "=0.4.45", default-features = false, features = ["clock", "serde", "std"] }
-form_urlencoded = "=1.2.2"
+chrono = { version = "=0.4.46", default-features = false, features = ["clock", "serde", "std"] }
+form_urlencoded = "=1.2.3"
 futures-core = "=0.3.34"
 futures-util = "=0.3.34"
 audit-grpc-client = { version = "=0.1.0", path = "audit-grpc-client" }
@@ -124,7 +125,7 @@ panel-lua-ir = { version = "=0.6.0", path = "panel-lua-ir" }
 config-grpc-client = { version = "=0.2.0", path = "config-grpc-client" }
 config-proto-codec = { version = "=0.2.0", path = "config-proto-codec" }
 config-service = { version = "=0.3.0", path = "config-service" }
-cookie = { version = "=0.18.2", default-features = false }
+cookie = { version = "=0.18.3", default-features = false }
 crc32fast = "=1.5.5"
 ctr = "=0.10.1"
 ecb = { version = "=0.2.1", features = ["alloc", "block-padding"] }
@@ -141,7 +142,6 @@ http = "=1.5.0"
 http-body = "=1.1.0"
 http-body-util = "=0.1.5"
 httpdate = "=1.0.3"
-humantime = "=2.4.0"
 hyper = { version = "=1.12.0", features = ["client", "http1"] }
 hyper-util = { version = "=0.1.21", features = ["tokio"] }
 hyper-rustls = { version = "=0.27.10", default-features = false, features = ["http1", "http2", "ring", "tls12"] }
@@ -151,8 +151,8 @@ instant-acme = { version = "=0.8.5", default-features = false, features = ["hype
 ipnet = "=2.12.2"
 jsonwebtoken = { version = "=12.0.0", default-features = false }
 iri-string = "=0.7.14"
-jsonschema = { version = "=0.60.1", default-features = false }
-lru = "=0.18.5"
+jsonschema = { version = "=0.61.2", default-features = false }
+lru = "=0.19.1"
 mediatype = "=0.23.0"
 md-5 = "=0.11.0"
 mlua = { version = "=0.12.2", features = ["async", "luau", "luau-jit", "send", "serde"] }
@@ -228,8 +228,8 @@ pingora-proxy = { version = "=0.9.0", path = "../pingora-proxy", default-feature
 TinyUFO = { version = "=0.9.0", path = "../tinyufo" }
 regex = { version = "=1.13.1", default-features = false, features = ["std", "perf", "unicode-case", "unicode-perl"] }
 rpassword = "=7.5.4"
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 sha1 = "=0.11.0"
 sha2 = "=0.11.1"
 subtle = "=2.6.1"
@@ -239,7 +239,7 @@ tar = { version = "=0.4.46", default-features = false }
 tls-probe-rustls = { version = "=0.1.0", path = "tls-probe-rustls" }
 socket2 = { version = "=0.6.5", features = ["all"] }
 standardwebhooks = "=1.0.1"
-sqlx = { version = "=0.9.0", default-features = false, features = ["chrono", "json", "migrate", "runtime-tokio", "sqlite-bundled", "uuid"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["chrono", "json", "migrate", "runtime-tokio", "sqlite-bundled", "uuid"] }
 stringprep = "=0.1.5"
 thiserror = "=2.0.21"
 tikv-jemallocator = "=0.7.0"
@@ -260,7 +260,7 @@ rustls-pki-types = { version = "=1.15.1", features = ["std"] }
 rustls-webpki = { version = "=0.103.16", default-features = false, features = ["ring", "std"] }
 rustls-platform-verifier = "=0.7.1"
 tower-http = { version = "=0.7.1", features = ["fs", "request-id", "set-header", "trace"] }
-url = "=2.5.8"
+url = "=2.5.9"
 utoipa = { version = "=6.0.0", features = ["chrono", "uuid"] }
 tonic = { version = "=0.14.6", default-features = false, features = ["codegen", "router", "transport"] }
 tonic-health = "=0.14.6"
@@ -279,9 +279,6 @@ rustix = "=1.1.6"
 semver = "=1.0.28"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "fmt", "json"] }
-
-[patch.crates-io]
-sqlx-sqlite = { path = "../vendor/sqlx-sqlite" }
 
 [profile.release]
 codegen-units = 1

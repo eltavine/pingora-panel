@@ -17,9 +17,9 @@ path = "src/lib.rs"
 [dependencies]
 log = "0.4.21"
 pingora-error = { version = "0.9.0", path = "../pingora-error"}
-ring = "0.17.12"
+aws-lc-rs = { version = "1.18", default-features = false, features = ["aws-lc-sys"] }
 rustls = { version = "0.23.46", default-features = false, features = [
-    "ring",
+    "aws_lc_rs",
     "logging",
     "std",
     "tls12",
@@ -27,7 +27,7 @@ rustls = { version = "0.23.46", default-features = false, features = [
 rustls-native-certs = "0.8"
 rustls-pki-types = { version = "1.9.0", features = ["std"] }
 tokio-rustls = { version = "0.26.0", default-features = false, features = [
-    "ring",
+    "aws_lc_rs",
     "logging",
     "tls12",
 ] }
