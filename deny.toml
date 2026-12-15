@@ -59,6 +59,9 @@ external-default-features = "allow"
 # temporarily stale. cargo-deny owns version-range enforcement here, so no
 # repository-specific dependency scanner is needed.
 deny = [
+    { crate = "serde_json:<1.0.157", reason = "RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 are fixed in 1.0.157" },
+    { crate = "url:<2.5.9", reason = "RUSTSEC-2026-0592 is fixed in 2.5.9" },
+    { crate = "cookie:>=0.14.0, <0.18.3", reason = "RUSTSEC-2026-0594 is fixed in 0.18.3" },
     { crate = "libsqlite3-sys:>=0.6.0, <0.39.0", reason = "RUSTSEC-2026-0459 is fixed by bundled SQLite 3.54 or later" },
     { crate = "pulldown-cmark:>=0.13.0, <0.13.6", reason = "RUSTSEC-2026-0433 is fixed in 0.13.6" },
     { crate = "rustix:>=1.0.0, <1.1.6", reason = "RUSTSEC-2026-0486 is fixed in 1.1.6" },

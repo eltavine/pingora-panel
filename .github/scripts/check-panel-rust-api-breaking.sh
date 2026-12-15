@@ -100,6 +100,12 @@ while IFS= read -r package; do
   printf 'New Rust API package has no baseline and is treated as additive: %s\n' "$package"
 done < <(LC_ALL=C comm -13 "$baseline_packages" "$current_packages")
 
+# cargo-semver-checks resolves a fresh graph outside the workspace lockfile.
+# Only the archived baseline can still pin the yanked serde 1.0.229.
+# Keep its Rust sources and package versions intact for the comparison.
+sed -i.bak 's/^serde = { version = "=1\.0\.229",/serde = { version = "=1.0.230",/' \
+  "$baseline_source/panel/Cargo.toml"
+
 for package in "${packages_to_check[@]}"; do
   # cargo-semver-checks deliberately skips `publish = false` crates selected
   # through --workspace. Every Panel package is private, so select each one
@@ -107,6 +113,6 @@ for package in "${packages_to_check[@]}"; do
   CARGO_TARGET_DIR="$semver_target_root" "$semver_checks" check-release \
     --manifest-path "$repo_root/panel/Cargo.toml" \
     --package "$package" \
-    --baseline-rev "$baseline_ref" \
+    --baseline-root "$baseline_source/panel" \
     --all-features
 done
