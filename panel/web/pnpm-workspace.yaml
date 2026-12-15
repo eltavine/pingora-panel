@@ -6,3 +6,7 @@ overrides:
   # @hey-api/json-schema-ref-parser pins js-yaml 4.2.0, whose merge keys and
   # !!omap can drive parsing to quadratic CPU use.
   js-yaml: ^4.3.2
+  # js-beautify and the ESLint toolchain still request older major versions.
+  'glob@>=13.0.5 <14.0.6': ^14.0.6
+  'minimatch@>=7 <11.0.10': ^11.0.10
+  'cross-spawn@>=7 <7.1.1': ^7.1.1
