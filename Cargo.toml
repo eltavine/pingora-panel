@@ -5,7 +5,6 @@
 
 [workspace]
 resolver = "2"
-exclude = ["vendor/sqlx-sqlite"]
 members = [
     "pingora",
     "pingora-core",
