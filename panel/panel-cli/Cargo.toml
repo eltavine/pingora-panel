@@ -12,12 +12,12 @@ name = "ppanel"
 path = "src/main.rs"
 
 [dependencies]
+awhile.workspace = true
 base64.workspace = true
 chrono.workspace = true
 clap.workspace = true
 clap_complete.workspace = true
 futures-util.workspace = true
-humantime.workspace = true
 reqwest = { workspace = true, features = ["query", "rustls-no-provider"] }
 rpassword.workspace = true
 rustls.workspace = true

@@ -91,6 +91,7 @@ aes = "=0.9.3"
 aes-gcm = { version = "=0.11.1", default-features = false }
 arc-swap = "=1.9.3"
 argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "getrandom", "password-hash"] }
+awhile = "=0.9.0"
 axum = "=0.8.9"
 async-nats = { version = "=0.50.0", default-features = false, features = ["jetstream", "kv", "nuid", "ring", "server_2_10", "server_2_11", "server_2_12", "server_2_14"] }
 async-trait = "=0.1.92"
@@ -141,7 +142,6 @@ http = "=1.5.0"
 http-body = "=1.1.0"
 http-body-util = "=0.1.5"
 httpdate = "=1.0.3"
-humantime = "=2.4.0"
 hyper = { version = "=1.12.0", features = ["client", "http1"] }
 hyper-util = { version = "=0.1.21", features = ["tokio"] }
 hyper-rustls = { version = "=0.27.10", default-features = false, features = ["http1", "http2", "ring", "tls12"] }

@@ -39,7 +39,7 @@ use std::path::Path;
 
 /// A time given in RFC 3339 or as how long ago, such as `30m` or `2d`.
 pub fn time(value: &str) -> std::result::Result<String, String> {
-    let time = match humantime::parse_duration(value) {
+    let time = match awhile::parse_duration(value) {
         Ok(ago) => {
             Utc::now() - chrono::Duration::from_std(ago).map_err(|error| error.to_string())?
         }

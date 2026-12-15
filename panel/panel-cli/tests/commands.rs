@@ -2120,6 +2120,21 @@ fn traffic_is_summarized_and_charted() {
         stub.requests("GET", "/api/v1/traffic/series")[0].query,
         "window=86400&step=300"
     );
+    let compound = stub.ppanel(&[
+        "traffic", "series", "--window", "1h 30m", "--step", "1.5min",
+    ]);
+    assert!(compound.status.success());
+    assert_eq!(
+        stub.requests("GET", "/api/v1/traffic/series")[1].query,
+        "window=5400&step=90"
+    );
+    let overflow = stub.ppanel(&[
+        "traffic",
+        "summary",
+        "--window",
+        "18446744073709551615s 1000000000ns",
+    ]);
+    assert_eq!(overflow.status.code(), Some(2));
     let routeless = stub.ppanel(&["traffic", "summary", "--route", "checkout"]);
     assert_eq!(routeless.status.code(), Some(2));
 }

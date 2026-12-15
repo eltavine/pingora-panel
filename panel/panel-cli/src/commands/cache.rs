@@ -128,7 +128,7 @@ const POLICIES: &[Column] = &[
     ("ENABLED", |policy| (policy["enabled"] != false).to_string()),
     ("TTL", |policy| match policy["ttl_seconds"].as_u64() {
         Some(seconds) if seconds > 0 => {
-            humantime::format_duration(std::time::Duration::from_secs(seconds)).to_string()
+            awhile::format_duration(std::time::Duration::from_secs(seconds)).to_string()
         }
         _ => "origin's".into(),
     }),
