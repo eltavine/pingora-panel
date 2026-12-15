@@ -65,7 +65,7 @@ services:
 
   # Keeps the gateway's metrics; only the control plane queries it.
   prometheus:
-    image: docker.io/prom/prometheus:v3.16.0-distroless@sha256:e8b8fb0e336fe0affce6f9ea347b11d24975465fd3ba8119420186679c3efd5f
+    image: docker.io/prom/prometheus:v3.17.0-distroless@sha256:da69494562e9fa47571082e3f58f1441f39c5056095f374105ba71480a32245e
     network_mode: host
     restart: unless-stopped
     read_only: true
