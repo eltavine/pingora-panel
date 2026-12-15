@@ -11,6 +11,10 @@ all-features = true
 # Keep this exception set synchronized with .cargo/audit.toml. The dedicated
 # policy guard rejects drift between cargo-deny and cargo-audit.
 [advisories]
+# cargo-deny 0.22 defaults to workspace dependencies. Keep transitive
+# maintenance findings visible to the lease guard and block unsound crates.
+unmaintained = "all"
+unsound = "all"
 # A yanked release is an unreviewed supply-chain state, so a local
 # `cargo deny check` blocks on one. CI downgrades it to a warning in the native
 # cargo-deny job and lets check-rust-dependency-leases.py decide, exactly as it

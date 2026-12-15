@@ -232,6 +232,25 @@ mod tests {
     }
 
     #[test]
+    fn stored_windows_keep_their_local_start_across_both_clock_changes() {
+        let stored = serde_json::json!({
+            "recurrence": "DTSTART;TZID=America/New_York:20260101T090000\nRRULE:FREQ=DAILY",
+            "minutes": 60,
+        });
+        let window: Window = serde_json::from_value(stored.clone()).unwrap();
+        assert_eq!(serde_json::to_value(&window).unwrap(), stored);
+        for (before, after) in [
+            ("2026-03-07T14:00:00Z", "2026-03-08T13:00:00Z"),
+            ("2026-10-31T13:00:00Z", "2026-11-01T14:00:00Z"),
+        ] {
+            let opening = at(after);
+            assert_eq!(window.next_opening(at(before)), Some(opening));
+            assert!(window.contains(opening));
+            assert!(!window.contains(opening + chrono::Duration::hours(1)));
+        }
+    }
+
+    #[test]
     fn windows_open_for_their_duration_after_each_occurrence() {
         let window = Window::new(
             Recurrence::parse("DTSTART:20260101T010000Z\nRRULE:FREQ=DAILY").unwrap(),

@@ -331,8 +331,8 @@
           "crate": "chrono-tz",
           "versions": ["0.10.4"],
           "owner": "pingora-panel-security",
-          "reason": "panel-schedule inherits chrono-tz through rrule 0.14.0. Replacing it requires retaining IANA time zone and daylight-saving behavior for existing recurrence schedules.",
-          "expires_on": "2026-12-18"
+          "reason": "Issue #171 tracks the required chrono-tz dependency of rrule 0.14.0. Both rrule2 and recurrence 0.15.0 still require it. Stored RFC 5545 windows must retain their local start across both daylight-saving transitions.",
+          "expires_on": "2027-01-15"
         }
       ]
     }
