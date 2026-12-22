@@ -147,7 +147,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential cmake --no-install-recommends
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: ${{ matrix.toolchain }}
           components: rustfmt, clippy
@@ -187,7 +187,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential cmake --no-install-recommends
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -244,7 +244,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential cmake --no-install-recommends
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -398,7 +398,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -447,7 +447,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential cmake --no-install-recommends
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -488,7 +488,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y jq --no-install-recommends
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -560,7 +560,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y jq --no-install-recommends
 
       - name: Install pinned Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
 
@@ -590,7 +590,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned Rust target
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-10-16
         with:
           toolchain: 1.99.1
           targets: ${{ matrix.target }}
