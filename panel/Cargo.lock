@@ -575,7 +575,7 @@ checksum = "a0cd0bd35a28836d528d2b58ad499bc3c5641d59379421b1be9eeb0c2f2b912a"
 dependencies = [
  "base64 0.23.1",
  "blowfish",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "subtle",
 ]
 
@@ -1417,7 +1417,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hex",
  "hickory-proto",
  "panel-acme",
@@ -1835,7 +1835,7 @@ dependencies = [
  "chrono",
  "cookie",
  "futures-util",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "governor",
  "http",
  "http-body-util",
@@ -1989,13 +1989,13 @@ dependencies = [
 
 [[package]]
 name = "getrandom"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
  "libc",
- "r-efi 6.0.0",
+ "r-efi 7.2.0",
  "rand_core 0.10.1",
 ]
 
@@ -2686,7 +2686,7 @@ version = "0.1.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "libc",
 ]
 
@@ -2762,7 +2762,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f347a975eb5fa8f5c4eadce6c1152c11c326cf32cf839fb64ff12d5cb8f4ce8b"
 dependencies = [
  "base64 0.23.1",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "js-sys",
  "serde",
  "serde_json",
@@ -3199,7 +3199,7 @@ dependencies = [
  "axum",
  "base64 0.23.1",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "ipnet",
  "panel-contracts",
  "panel-control-runtime",
@@ -3383,7 +3383,7 @@ dependencies = [
  "base64 0.23.1",
  "bytes",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hyper-rustls",
  "hyper-util",
  "instant-acme",
@@ -3578,7 +3578,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hex",
  "panel-domain",
  "panel-errors",
@@ -3918,7 +3918,7 @@ dependencies = [
  "async-trait",
  "base64 0.23.1",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hmac",
  "ipnet",
  "panel-context",
@@ -3980,7 +3980,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "futures-util",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "panel-context",
  "panel-errors",
  "panel-schedule",
@@ -4008,7 +4008,7 @@ dependencies = [
  "crc32fast",
  "ctr",
  "ecb",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hex",
  "hickory-proto",
  "hmac",
@@ -4089,7 +4089,7 @@ name = "panel-pki"
 version = "0.1.0"
 dependencies = [
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "panel-context",
  "panel-errors",
  "pem",
@@ -4285,7 +4285,7 @@ version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aab41826031698d6ffcd9cff78ef56ef998e39dc7e5067cdfebe373842d4723b"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "phc",
 ]
 
@@ -4393,7 +4393,7 @@ checksum = "44dc769b75f93afdddd8c7fa12d685292ddeff1e66f7f0f3a234cf1818afe892"
 dependencies = [
  "base64ct",
  "ctutils",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
 ]
 
 [[package]]
@@ -5141,9 +5141,9 @@ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
 
 [[package]]
 name = "r-efi"
-version = "6.0.0"
+version = "7.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rand"
@@ -5173,7 +5173,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
 dependencies = [
  "chacha20",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "rand_core 0.10.1",
 ]
 
@@ -6262,7 +6262,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -6964,7 +6964,7 @@ version = "1.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a0e2d11620c50695fe12bbbfde96b3477fe606e7284c22d505c12ce51214514"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "js-sys",
  "serde_core",
  "wasm-bindgen",

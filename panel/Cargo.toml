@@ -133,7 +133,7 @@ gateway-grpc = { version = "=0.1.0", path = "gateway-grpc" }
 gateway-grpc-client = { version = "=0.1.0", path = "gateway-grpc-client" }
 gateway-proto-codec = { version = "=0.1.0", path = "gateway-proto-codec" }
 gateway-pingora = { version = "=0.2.0", path = "gateway-pingora" }
-getrandom = "=0.4.3"
+getrandom = "=0.4.4"
 globset = { version = "=0.4.20", default-features = false }
 governor = { version = "=0.10.4", default-features = false, features = ["std"] }
 hickory-proto = { version = "=0.26.3", default-features = false, features = ["dnssec-ring", "std"] }
